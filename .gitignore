@@ -15,13 +15,14 @@
 
 /metagenome_assembly/resources/
 /metagenome_assembly/results/
+/metagenome_assembly/reports/
+/metagenome_assembly/.snakemake/
 
-/rna_seq_workflow/DEG_Analysis/.snakemake/
-/rna_seq_workflow/DEG_Analysis/reports/
-/rna_seq_workflow/DEG_Analysis/resources/
-/rna_seq_workflow/DEG_Analysis/results/
-/rna_seq_workflow/DEG_Analysis/temp/
-/rna_seq_workflow/DEG_Analysis/notebooks/
+/rna_seq_workflow/DEG_ANALYSIS/.snakemake/
+/rna_seq_workflow/DEG_ANALYSIS/reports/
+/rna_seq_workflow/DEG_ANALYSIS/resources/
+/rna_seq_workflow/DEG_ANALYSIS/results/
+
 /rna_seq_workflow/FUNCTIONAL_ANNOTATION/.snakemake/
 /rna_seq_workflow/FUNCTIONAL_ANNOTATION/reports/
 /rna_seq_workflow/FUNCTIONAL_ANNOTATION/resources/
@@ -45,3 +46,6 @@
 /amplicon_workflow/workflow/envs/custom_emu_env/
 
 /genome_assembly/.snakemake/
+/genome_assembly/resources/
+/genome_assembly/results/
+/genome_assembly/reports/
