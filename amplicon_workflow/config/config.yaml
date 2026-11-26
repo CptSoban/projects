@@ -8,11 +8,11 @@
 threads: 20 # Maximum is 20
 
 # Run ID for the analysis
-run_id: Lena_20260817
+run_id: 20261124_16S_Paridhi
 ### Basecalling and Demultiplexing ###
 
 # Directory to raw sequencing data (.pod5)
-pod5_dir: /mnt/d/MinKNOW/experiments/Lena_20260817/no_sample_id/20260817_1506_MN45285_FBG30237_e96c5bad/pod5
+pod5_dir: /mnt/d/MinKNOW/experiments/20261124_16S_Paridhi/no_sample_id/20261124_1519_MN45285_FBG55746_0984e582/pod5
 # If you want to rerun the analysis without re-basecalling, set this to True otherwise set to False. 
 # The workflow will extrapolate the location of the fastq files from the pod5 directory.
 re_run: False

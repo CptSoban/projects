@@ -6,25 +6,27 @@ min_version("8.11.3")
 
 configfile: "config/config.yaml"
 
-SAMPLES = glob_wildcards(config["rna_reads_directory"]+"/{sample}_{group}.fastq.gz")
-
-ASSEMBLY_FILE = Path(config["genome_assembly"]).name
+FASTQ = glob_wildcards(config["seq_dir"]+"/{seq_id}.fastq.gz")
 
 RUN_ID = config["Run ID"]
 
 def get_final_output():
-    final_output = expand(
-        "results/{run_id}/braker/braker.gtf", run_id=RUN_ID
-    )
-    final_output.append(expand("results/{run_id}/braker/braker.aa", run_id=RUN_ID))
-    return final_output
+    return [
+        f"results/{RUN_ID}/flye/assembly.fasta",
+        f"results/{RUN_ID}/funannotate/assembly_cleaned.fasta",
+        f"results/{RUN_ID}/quast/report.txt",
+        f"results/{RUN_ID}/quast_cleaned/report.txt",
+    ]
+
 
 rule all:
     input:
         get_final_output()
 
-include:    "rules/flye.smk"
-include:    "rules/busco.smk"
+include:    "rules/01_chopper.smk"
+include:    "rules/02_flye.smk"
+include:    "rules/03_funannotate_clean.smk"
+include:    "rules/04_quast.smk"
 
 
 

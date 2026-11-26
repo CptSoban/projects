@@ -1,0 +1,19 @@
+# This is a Snakemake workflow for genome assembly using Flye.
+#
+# Configuration file for the workflow.
+
+# Number of threads to use
+threads:  20
+
+# Run ID for the genome assembly
+Run ID: 20261005_APILAI
+
+seq_dir: /mnt/d/MinKNOW/experiments/Apilai_C1_gDNA/Apilai_C1/20240927_1406_MN45285_FBA20169_a972377d/pod5/basecalling/pass
+
+# Minimum quality score for reads to be included in the assembly
+min_quality: 10
+# Minimum length of reads to be included in the assembly 
+min_length: 100
+
+# Estimated genome size for assembly (in bp)
+genome_size: 40000000

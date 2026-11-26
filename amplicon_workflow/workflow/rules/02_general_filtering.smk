@@ -15,13 +15,14 @@
 
 #     shell: """
 #         cutadapt \
-#             -g {params.forward_primer} \
-#             -a {params.reverse_primer} \
+#             -g "{params.forward_primer}" \
+#             -g "27F/1492R_rc=AGAGTTTGATCMTGGCTCAG;max_error_rate=0.3;min_overlap=16...AAGTCGTAACAAGGTARCCGTA;max_error_rate=0.2;min_overlap=16" \  #need editing#             
 #             -o {output.cutadapt_filt_reads} \
 #             {input.reads} \
 #             -e 0.05 \
 #             -rc \
-#             -m 10 \
+#             -m 1300 \  #need editing# 
+#             -M 1700 \  #need editing# 
 #             -O 10 \
 #             --cores={threads}
 #     """

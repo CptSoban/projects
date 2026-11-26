@@ -1,25 +1,25 @@
 rule chopper:
     input:
-        reads = config['demultiplexed_reads']+"/{barcode}.fastq.gz",
+        reads = config["seq_dir"]+"/{seq_id}.fastq.gz",
     output:
-        chopper_filt_reads = temp("results/{run_id}/filtering/{barcode}_filt.fastq.gz"),
+        chopper_filt_reads = temp("results/{run_id}/filtering/{seq_id}_filt.fastq.gz"),
 
     params:
         min_length = config["min_length"],
-        max_length = config["max_length"],
         min_quality = config["min_quality"],
+        dcs_ref = "resources/DCS.fasta",
 
     threads: config["threads"]
     
     conda:
-        "../envs/general_filtering.yaml"
+        "../envs/chopper.yaml"
 
     shell: """
         chopper \
             -i {input.reads} \
             -q {params.min_quality} \
             --minlength {params.min_length} \
-            --maxlength {params.max_length} \
+            --contam {params.dcs_ref} \
             -t {threads} \
             | gzip > {output.chopper_filt_reads}
     """

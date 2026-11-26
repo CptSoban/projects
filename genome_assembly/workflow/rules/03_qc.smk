@@ -1,3 +1,0 @@
-rule busco:
-
-rule quast:

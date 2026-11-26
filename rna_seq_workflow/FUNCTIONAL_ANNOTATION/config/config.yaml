@@ -28,7 +28,7 @@ interproscan_version: 5.78-109.0
 GO_terms: "yes"
 
 # FDR threshold for pathway enrichment analysis
-fdr_threshold: 0.1
+fdr_threshold: 0.2
 
 # List of KEGG pathway names to be ignored in the enrichment analysis
 filter_terms: [
@@ -68,5 +68,5 @@ filter_terms: [
   "disease",
   "pancreatic",
   "synapse",
-  "rheumatic",
+  "rheumatic"
 ]

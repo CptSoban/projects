@@ -1,6 +1,9 @@
 import pandas as pd
 import numpy as np
 import gseapy as gp
+import matplotlib
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 import seaborn as sns
@@ -75,6 +78,7 @@ def run_gsea(ranked_list, gene_sets, term_type):
 ### Visualization ###
 def plot_gsea_results(results_df, term_type):
     """Plot the top enriched pathways/modules with color based on FDR q-value."""
+    
     top_terms = results_df[["Term", "NES", "FDR q-val"]].sort_values("NES", ascending=False)
     num_bars = len(top_terms)
 
