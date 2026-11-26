@@ -18,11 +18,11 @@ rule build_braker3:
 
     shell:  """apptainer build --force resources/braker3.sif docker://teambraker/braker3:v3.0.7.6"""
 
-rule BRAKER3_SRA:
-    input:
-        augustus_config = "/home/nanopore/projects/genome_annotation/resources/Augustus/config", # ???
-        masked_genome = "results/{run_id}/repeatmasker/{run_id}.fasta.masked",
-        container_file = "resources/braker3.sif",
+# rule BRAKER3_SRA:
+#     input:
+#         augustus_config = "/home/nanopore/projects/genome_annotation/resources/Augustus/config", # ???
+#         masked_genome = "results/{run_id}/repeatmasker/{run_id}.fasta.masked",
+#         container_file = "resources/braker3.sif",
 
     output:
         braker_gtf = "results/{run_id}/braker/braker.gtf",

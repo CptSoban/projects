@@ -9,7 +9,7 @@ rule build_braker3:
     output:
         "resources/braker3.sif"
 
-    shell:  """apptainer build --force resources/braker3.sif docker://teambraker/braker3:v3.0.7.6"""
+    shell:  """apptainer build --force resources/braker3.sif docker://teambraker/braker3:v3.1.1"""
 
 rule merge_bams:
     input:
@@ -28,6 +28,7 @@ rule BRAKER3:
     output:
         braker_gtf = "results/{run_id}/braker/braker.gtf",
         braker_aa = "results/{run_id}/braker/braker.aa",
+        braker_gff = "results/{run_id}/braker/braker.gff3",
     params:
         fungi = "--fungus" if config["Fungi"] == "yes" else "",
         species_name = RUN_ID,
@@ -42,6 +43,7 @@ rule BRAKER3:
             --species={params.species_name} \
             --genome={input.masked_genome} \
             --bam={input.merged_bam} \
+            --gff3 \
             --workingdir={params.out_dir} \
             --AUGUSTUS_CONFIG_PATH=$(realpath {input.augustus_config}) \
             --threads={threads} 

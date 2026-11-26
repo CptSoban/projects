@@ -8,11 +8,11 @@
 threads: 20 # Maximum is 20
 
 # Run ID for the analysis
-run_id: 20260708_Jiyeon_ethephon_bac_16S
+run_id: Lena_20260817
 ### Basecalling and Demultiplexing ###
 
 # Directory to raw sequencing data (.pod5)
-pod5_dir: /mnt/d/MinKNOW/experiments/Jiyeon_Ethephon_bac_16S/Jiyeon_Ethephon_bac_16S/20260706_1509_MN45285_FBG30511_611d2e94/pod5_merged
+pod5_dir: /mnt/d/MinKNOW/experiments/Lena_20260817/no_sample_id/20260817_1506_MN45285_FBG30237_e96c5bad/pod5
 # If you want to rerun the analysis without re-basecalling, set this to True otherwise set to False. 
 # The workflow will extrapolate the location of the fastq files from the pod5 directory.
 re_run: False
@@ -23,8 +23,8 @@ kit_name: SQK-NBD114-96 # e.g. Native Barcoding Kit 96 V14 = SQK-NBD114-96
 ### Trim, Concat and Filter ###
 
 # PCR primer sequences (5'->3') to trim from the reads (no spaces)
-Forward_primer: AGRGTTYGATYMTGGCTCAG
-Reverse_primer: TACGGYTACCTTGTTACGACTT
+#Forward_primer: AGRGTTYGATYMTGGCTCAG
+#Reverse_primer: TACGGYTACCTTGTTACGACTT
 
 # Minimum and maximum length of reads to keep
 min_length: 1300
@@ -54,5 +54,6 @@ min_abundance: 0.001
 
 
 ### KRAKEN2 classification ###
+
 
 

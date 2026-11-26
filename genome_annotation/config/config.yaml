@@ -4,7 +4,7 @@
 ### General settings ###
 
 # Run ID for the genome annotation (e.g. organism name)
-Run ID: clonostachys_rosea
+Run ID: 20261005_APILAI
 
 # Threads for parallel processing
 threads: 20 
@@ -13,22 +13,22 @@ threads: 20
 
 # Path to the genome assembly file
 # The fasta should NOT contain any whitespace in the header (shorten or replace with underscores with sed 's/ /_/g' $FASTA)
-genome_assembly: /home/nanopore/projects/simona/cloro_assembly/flye_assembly/clonostachys_rosea.fasta
-
-# DFAM taxon for repeat masking
-# DFAM taxon: ascomycota
+genome_assembly: /home/nanopore/projects/genome_assembly/results/20260928_APILAI/flye/assembly.fasta
 
 # Path to the RNA reads directory (if using local RNA reads)
-rna_reads_directory : /home/nanopore/projects/rna_seq_workflow/resources/20250206_CLORO/reads
+rna_reads_directory : /home/nanopore/projects/rna_seq_workflow/DEG_ANALYSIS/resources/20250528_APILAI/reads
 #Strandness of RNA-seq reads ["",0] for Unstranded, ["FR",1] for Stranded or ["RF",2] for Reverse Stranded
 Strandness: ["RF",2]
+
+#Predicted genome lineage for BUSCO analysis (comma-separated list of lineages, e.g. "fungi,ascomycota")
+lineage: fungi,basidiomycota,tremellomycetes,trichosporonales,trichosporonaceae,apiotrichum
 
 # SRA accession for RNA reads (Only applicable if not using local RNA reads)
 SRA_accession:
 
 ### WORK IN PROGRESS ###
 # Causes bug in BRAKER!
-Fungi: 
+Fungi: yes
 
 eggnog_results: 
 

@@ -14,12 +14,10 @@ rule repeatmodeler:
         "../envs/repeatmodeler.yml"
 
     shell:  """
-            mkdir -p results/{wildcards.run_id}/repeatmodeler && \
-            BuildDatabase 
-                -name results/{wildcards.run_id}/repeatmodeler/{wildcards.run_id}_DB 
-                {input.genome_assembly} && \
-            RepeatModeler 
-                -database results/{wildcards.run_id}/repeatmodeler/{wildcards.run_id}_DB \
+            mkdir -p results/{params.run_id}/repeatmodeler && \
+            BuildDatabase -name results/{params.run_id}/repeatmodeler/{params.run_id}_DB {input.genome_assembly} && \
+            RepeatModeler \
+                -database results/{params.run_id}/repeatmodeler/{params.run_id}_DB \
                 -threads {threads} \
                 -LTRStruct && \
             rm -rf RM_*

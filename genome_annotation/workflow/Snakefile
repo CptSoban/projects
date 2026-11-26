@@ -35,10 +35,29 @@ ASSEMBLY_FILE = Path(config["genome_assembly"]).name
 RUN_ID = config["Run ID"]
 
 def get_final_output():
-    final_output = expand(
-        "results/{run_id}/braker/braker.gtf", run_id=RUN_ID
+    return (
+        expand(
+            "results/{run_id}/braker/braker.gtf", 
+            run_id=RUN_ID
+        )
+        +
+        expand(
+            "results/{run_id}/braker/braker.aa", 
+            run_id=RUN_ID
+        )
+        +
+        [
+            f"resources/busco_datasets.txt"
+        ]
+        +
+        [   
+            f"results/{RUN_ID}/busco/task_done.txt"
+        ]
+        +
+        [
+            f"results/{RUN_ID}/quast/report.txt",
+        ]
     )
-    final_output.append(expand("results/{run_id}/braker/braker.aa", run_id=RUN_ID))
     return final_output
 
 rule all:
@@ -54,6 +73,8 @@ if config["rna_reads_directory"]:
     include:    "rules/BRAKER3.smk"
 elif config["SRA_accession"]:
     include:    "rules/BRAKER3_SRA.smk"
+
+include:    "rules/quast.smk"
 
 
 
