@@ -1,3 +1,8 @@
+.vscode/
+
+/apiotrichum_genomes/
+
+
 /old_rna_seq/
 
 /genome_annotation/reports/
@@ -5,6 +10,7 @@
 /genome_annotation/results/
 /genome_annotation/temp/
 /genome_annotation/.snakemake/
+/genome_annotation/busco_downloads/
 
 
 /metagenome_assembly/resources/
@@ -37,3 +43,5 @@
 /protisten_TH/
 /duplex_basecalling/.snakemake/
 /amplicon_workflow/workflow/envs/custom_emu_env/
+
+/genome_assembly/.snakemake/
